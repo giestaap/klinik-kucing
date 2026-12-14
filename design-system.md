@@ -190,7 +190,19 @@ spacing:
 
 ## Elevation & Depth
 
-Hierarki visual dibangun melalui **Tonal Layers** dan **Low-Contrast Outlines** (`outline-variant`) alih-alih bayangan tebal. Kartu dan kontainer informasi menggunakan permukaan `surface-container-lowest` di atas latar `surface` atau `surface-container-low`, dengan garis tepi tipis 1px yang halus. Bayangan tidak digunakan pada kartu statis; penekanan interaksi hanya mengandalkan perubahan warna permukaan yang lembut.
+Hierarki visual dibangun melalui **Tonal Layers** dan **Low-Contrast Outlines** (`outline-variant`) alih-alih bayangan tebal. Kartu dan kontainer informasi menggunakan permukaan `surface-container-lowest` di atas latar `surface` atau `surface-container-low`, dengan garis tepi tipis 1px yang halus. Dalam keadaan diam, kartu tidak memakai bayangan. Saat disorot (hover), kartu yang bisa diklik atau dibaca terangkat 4px dan mendapat bayangan lembut berwarna hijau transparan (`shadow-lg`, `hijau/10`) agar pengguna tahu kartu tersebut aktif. Kartu bergambar juga sedikit memperbesar fotonya (`scale 1.05`).
+
+```yaml
+elevation:
+  rest:
+    shadow: none
+    border: 1px solid outline-variant
+  hover:
+    translateY: -4px
+    shadow: "0 10px 15px -3px rgb(27 94 79 / 0.10)"
+    duration: 300ms
+    timingFunction: ease-out
+```
 
 ## Shapes
 
@@ -208,23 +220,55 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Gerakan bersifat cepat, terarah, dan fungsional. Umpan balik interaktif pada tombol dan tautan berlangsung dalam 120ms agar terasa responsif, sedangkan transisi permukaan atau kartu menggunakan kurva perlambatan lembut 240ms. Tidak ada animasi berulang atau elemen dekoratif yang bergerak tanpa tujuan.
+Gerakan bersifat **hidup tetapi tetap tenang**, sesuai karakter klinik yang ramah kucing. Ada tiga jenis gerakan:
+
+1. **Umpan balik interaksi**: cepat dan fungsional. Tombol dan tautan berubah warna dalam 150ms, tombol mengecil sedikit saat ditekan, dan panah pada tombol bergeser ke kanan saat disorot.
+2. **Masuk halaman & masuk saat di-scroll**: setiap jenis elemen punya gerakan masuk sendiri agar halaman tidak terasa monoton. Elemen dalam satu kelompok muncul berurutan dengan jeda 100ms.
+3. **Penanda perhatian**: hanya untuk ikon kecil yang memang perlu diperhatikan. Ikon lencana bergoyang singkat setiap 3 detik, ikon IGD berdenyut (`pulse`/`ping`) karena menyangkut keadaan darurat.
+
+Semua animasi dimatikan otomatis bila pengguna memilih **"kurangi gerakan"** (`prefers-reduced-motion`) di pengaturan perangkatnya.
+
+| Elemen | Gerakan masuk | Keyframes |
+|---|---|---|
+| Lencana di atas judul | turun dari atas | `turun` |
+| Judul halaman & judul section | geser dari kiri | `geser-kiri` |
+| Paragraf intro, judul section dengan filter | buram menjadi jelas | `memudar` |
+| Foto + teks berdampingan | foto dari kiri, teks dari kanan | `geser-kiri`, `geser-kanan` |
+| Kartu layanan, tombol hero | membesar dari 85% | `membesar` |
+| Kartu bergambar (fasilitas, zona, dokter) | dibalik ke depan (3D) | `balik` |
+| Kartu kecil (info, persiapan, komitmen, akses) | meletup lalu memantul | `meletup` |
+| Kartu kondisi darurat | berayun seperti tanda peringatan | `berayun` |
+| Baris tabel jadwal | geser dari kiri, berurutan | `geser-kiri` |
+| Form buat janji | geser dari kanan | `geser-kanan` |
+| Kotak ajakan "Buat Janji" | terbuka seperti tirai | `terbuka` |
+| Menu HP | turun singkat | `turun` (250ms) |
 
 ```yaml
 motion:
-  state-change:
-    duration: 120ms
-    delay: 0ms
+  state-change:            # warna tombol, tautan, filter
+    duration: 150ms
     timingFunction: ease-out
-  surface-enter:
-    duration: 240ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.2, 0, 0, 1)
-  surface-exit:
-    duration: 160ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.3, 0, 1, 1)
+  press:                   # tombol ditekan
+    scale: 0.95
+  card-hover:              # kartu terangkat
+    duration: 300ms
+    timingFunction: ease-out
+  page-enter:              # saat halaman dibuka
+    duration: 600-900ms
+    stagger: 100ms
+    timingFunction: cubic-bezier(0.2, 0.7, 0.3, 1)
+  scroll-enter:            # saat elemen terlihat di layar
+    duration: 800ms
+    stagger: 100ms
+    trigger: "15% elemen terlihat (IntersectionObserver)"
+    timingFunction: cubic-bezier(0.2, 0.7, 0.3, 1)
+  attention:               # ikon penanda
+    wiggle: 3s infinite    # ikon lencana
+    pulse: 2s infinite     # ikon IGD
+  reduced-motion: semua animasi dimatikan
 ```
+
+Implementasi: seluruh `@keyframes` dan pengaturan `--animate-*` ada di `<style type="text/tailwindcss">` setiap halaman. Elemen yang muncul saat di-scroll memakai class `animasi-scroll`, dengan gerakan dipilih lewat `[--gerak:nama]` dan jeda lewat `[--jeda:100ms]`.
 
 ## Voice & Content Strategy
 
