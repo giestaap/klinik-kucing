@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan &amp; Fasilitas — Klinik Kucing Nirmala</title>
+    <link rel="icon" href="images/logo.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
+
+    <!-- Tailwind CSS versi browser (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Pengaturan Tailwind: warna, font, dan animasi milik Klinik Kucing Nirmala -->
+    <style type="text/tailwindcss">
+        @theme {
+            /* warna */
+            --color-hijau      : #1B5E4F;  /* warna utama */
+            --color-hijau-tua  : #14493D;  /* hover tombol */
+            --color-hijau-muda : #C7E6DC;  /* teks di atas latar hijau */
+            --color-mint       : #E3EFEA;  /* latar lencana & kotak info */
+            --color-mint-hover : #DCE5E1;
+            --color-mint-teks  : #2C423B;
+            --color-oranye     : #A84824;  /* aksen: label kecil & harga */
+            --color-krem       : #FAF8F4;  /* latar halaman */
+            --color-krem-tua   : #F3F1EC;  /* latar section selang-seling */
+            --color-abu-muda   : #ECEAE4;  /* latar kepala tabel / hover */
+            --color-teks       : #1A1C1B;  /* teks utama */
+            --color-teks-redup : #3E4744;  /* teks keterangan */
+            --color-garis      : #C2CCC7;  /* warna border */
+            --color-merah      : #BA1A1A;  /* pesan error */
+
+            /* font */
+            --font-judul : 'Playfair Display', Georgia, serif;
+            --font-teks  : 'Montserrat', Arial, sans-serif;
+            --font-mono  : 'Space Mono', monospace;
+
+            /* animasi saat halaman dibuka, contoh class: animate-geser-kiri */
+            --animate-muncul      : muncul 0.6s ease-out both;
+            --animate-dari-atas   : turun 0.6s ease-out both;
+            --animate-geser-kiri  : geser-kiri 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+            --animate-geser-kanan : geser-kanan 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+            --animate-memudar     : memudar 0.9s ease-out both;
+            --animate-membesar    : membesar 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+            --animate-turun       : turun 0.25s ease-out;            /* menu HP */
+            --animate-goyang      : goyang 3s ease-in-out infinite;  /* ikon lencana */
+        }
+
+        /* ---------- daftar gerakan animasi (@keyframes) ---------- */
+
+        /* dari bawah ke atas */
+        @keyframes muncul {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* dari atas ke bawah */
+        @keyframes turun {
+            from { opacity: 0; transform: translateY(-12px); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* masuk dari sisi kiri */
+        @keyframes geser-kiri {
+            from { opacity: 0; transform: translateX(-48px); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* masuk dari sisi kanan */
+        @keyframes geser-kanan {
+            from { opacity: 0; transform: translateX(48px); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* buram lalu menjadi jelas */
+        @keyframes memudar {
+            from { opacity: 0; filter: blur(8px); }
+            to   { opacity: 1; filter: none; }
+        }
+        /* dari kecil menjadi ukuran normal */
+        @keyframes membesar {
+            from { opacity: 0; transform: scale(0.85); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* seperti kartu yang dibalik ke depan (3D) */
+        @keyframes balik {
+            from { opacity: 0; transform: perspective(900px) rotateX(35deg) translateY(30px); }
+            to   { opacity: 1; transform: none; }
+        }
+        /* meletup: membesar sedikit berlebih lalu memantul ke ukuran normal */
+        @keyframes meletup {
+            0%   { opacity: 0; transform: scale(0.6); }
+            60%  { opacity: 1; transform: scale(1.05); }
+            80%  { transform: scale(0.98); }
+            100% { opacity: 1; transform: none; }
+        }
+        /* berayun ke kiri-kanan seperti tanda peringatan */
+        @keyframes berayun {
+            0%   { opacity: 0; transform: rotate(-8deg) scale(0.9); }
+            50%  { opacity: 1; transform: rotate(4deg); }
+            75%  { transform: rotate(-2deg); }
+            100% { opacity: 1; transform: none; }
+        }
+        /* terbuka seperti tirai dari kiri ke kanan */
+        @keyframes terbuka {
+            from { opacity: 1; clip-path: inset(0 100% 0 0 round 16px); }
+            to   { opacity: 1; clip-path: inset(0 0 0 0 round 16px); }
+        }
+        /* bergoyang sebentar lalu diam */
+        @keyframes goyang {
+            0%, 70%, 100% { transform: rotate(0); }
+            76% { transform: rotate(-15deg); }
+            82% { transform: rotate(12deg); }
+            88% { transform: rotate(-8deg); }
+            94% { transform: rotate(4deg); }
+        }
+
+        /* garis fokus saat navigasi pakai keyboard */
+        @layer base {
+            a:focus-visible, button:focus-visible {
+                outline        : 2px solid var(--color-hijau);
+                outline-offset : 2px;
+            }
+        }
+
+        /* ikon Google Material Symbols, contoh: <span class="ikon text-[28px] text-hijau">pets</span> */
+        @utility ikon {
+            font-family    : 'Material Symbols Outlined';
+            font-weight    : normal;
+            font-style     : normal;
+            line-height    : 1;
+            display        : inline-block;
+            width          : 1em;
+            height         : 1em;
+            overflow       : hidden;
+            white-space    : nowrap;
+            vertical-align : middle;
+            flex-shrink    : 0;
+            font-feature-settings : 'liga';
+        }
+
+        /* elemen yang muncul saat di-scroll (class "tampil" ditambahkan oleh js/script.js)
+           jenis gerakan dipilih lewat --gerak, contoh: class="animasi-scroll [--gerak:geser-kiri]"
+           jeda (delay) dipilih lewat --jeda, contoh: class="animasi-scroll [--jeda:200ms]" */
+        @utility animasi-scroll {
+            opacity : 0;
+            &.tampil {
+                animation       : var(--gerak, muncul) 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+                animation-delay : var(--jeda, 0ms);
+            }
+        }
+
+        /* matikan animasi bagi pengguna yang memilih "kurangi gerakan" di pengaturan HP/laptop */
+        @media (prefers-reduced-motion: reduce) {
+            .animasi-scroll        { opacity : 1; }
+            .animasi-scroll.tampil { animation : none; }
+        }
+    </style>
+</head>
+<body class="overflow-x-clip flex flex-col min-h-screen bg-krem text-teks font-teks leading-normal antialiased">
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="sticky top-0 z-30 bg-krem border-b border-garis">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4 h-20">
+            <a href="index.html" class="flex items-center gap-2 shrink-0 font-judul text-xl font-semibold">
+                <img src="images/logo.svg" alt="" class="size-9 transition-transform duration-300 hover:rotate-12">
+                Klinik Kucing Nirmala
+            </a>
+
+            <nav class="hidden lg:flex gap-4 xl:gap-8">
+                <a href="index.html" class="text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Beranda</a>
+                <a href="layanan.html" class="text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-hijau">Layanan &amp; Fasilitas</a>
+                <a href="tim-dokter.html" class="text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Tim Dokter</a>
+                <a href="jadwal.html" class="text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Jadwal Praktik</a>
+                <a href="lokasi.html" class="text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Lokasi &amp; IGD</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="jadwal.html#form-janji" class="hidden sm:inline-flex px-4 py-2.5 sm:px-6 sm:py-3 group items-center justify-center gap-2 rounded-xl text-sm font-semibold tracking-[0.1px] transition duration-150 ease-out active:scale-95 bg-hijau text-white hover:bg-hijau-tua">Buat Janji</a>
+                <button type="button" id="tombol-menu" class="inline-flex lg:hidden items-center justify-center size-11 rounded-xl transition-colors hover:bg-abu-muda" aria-label="Buka menu">
+                    <span class="ikon text-[28px] text-teks">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- menu yang muncul di HP saat tombol garis tiga diklik -->
+        <div id="menu-hp" class="border-t border-garis bg-krem lg:hidden motion-safe:animate-turun" hidden>
+            <nav class="max-w-7xl mx-auto px-6 flex flex-col py-2 divide-y divide-garis">
+                <a href="index.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Beranda</a>
+                <a href="layanan.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-hijau">Layanan &amp; Fasilitas</a>
+                <a href="tim-dokter.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Tim Dokter</a>
+                <a href="jadwal.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Jadwal Praktik</a>
+                <a href="lokasi.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-teks-redup hover:text-teks">Lokasi &amp; IGD</a>
+            </nav>
+            <div class="max-w-7xl mx-auto px-6">
+                <a href="jadwal.html#form-janji" class="inline-flex px-6 py-3 group items-center justify-center gap-2 rounded-xl text-sm font-semibold tracking-[0.1px] transition duration-150 ease-out active:scale-95 bg-hijau text-white hover:bg-hijau-tua w-full mb-4 sm:hidden">Buat Janji</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+
+        <!-- Intro halaman -->
+        <section class="max-w-7xl mx-auto px-6 py-8">
+            <div class="flex flex-col items-start gap-4 max-w-3xl">
+                <span class="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-mint text-mint-teks text-xs tracking-[0.2px] font-medium text-center motion-safe:animate-dari-atas"><span class="ikon text-[14px] text-hijau motion-safe:animate-goyang">pets</span> Klinik Khusus Kucing • Kemang, Jakarta</span>
+                <h1 class="font-judul text-[32px] leading-[38px] tracking-[-0.25px] font-semibold text-balance md:text-[52px] md:leading-[58px] md:tracking-[-0.5px] motion-safe:animate-geser-kiri [animation-delay:100ms]">Layanan Medis &amp; Fasilitas Khusus Kucing</h1>
+                <p class="text-base leading-[26px] text-teks-redup text-pretty max-w-[43rem] motion-safe:animate-memudar [animation-delay:200ms]">Seluruh ruang periksa, peralatan diagnostik, hingga kamar rawat inap di Klinik Kucing Nirmala dikhususkan bagi kucing agar bebas dari stres suara maupun aroma anjing.</p>
+            </div>
+        </section>
+
+        <!-- Daftar layanan & tarif -->
+        <section id="daftar-layanan" class="bg-krem-tua border-y border-garis">
+            <div class="max-w-7xl mx-auto px-6 py-16">
+                <div class="flex flex-col gap-6 mb-8 lg:flex-row lg:items-end lg:justify-between animasi-scroll [--gerak:memudar]">
+                    <div class="flex flex-col gap-1 max-w-xl">
+                        <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">KATALOG LAYANAN &amp; TARIF</span>
+                        <h2 class="font-judul text-[28px] leading-[34px] tracking-[-0.15px] font-semibold text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.25px]">Pilih Perawatan Sesuai Kebutuhan Kucing</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="semua" class="px-4 py-1 rounded-full bg-mint text-mint-teks text-xs tracking-[0.2px] font-medium transition-colors duration-150 not-[.aktif]:hover:bg-mint-hover [&.aktif]:bg-hijau [&.aktif]:text-white aktif">Semua</button>
+                        <button type="button" data-filter="preventif" class="px-4 py-1 rounded-full bg-mint text-mint-teks text-xs tracking-[0.2px] font-medium transition-colors duration-150 not-[.aktif]:hover:bg-mint-hover [&.aktif]:bg-hijau [&.aktif]:text-white">Preventif</button>
+                        <button type="button" data-filter="bedah" class="px-4 py-1 rounded-full bg-mint text-mint-teks text-xs tracking-[0.2px] font-medium transition-colors duration-150 not-[.aktif]:hover:bg-mint-hover [&.aktif]:bg-hijau [&.aktif]:text-white">Bedah &amp; Gigi</button>
+                        <button type="button" data-filter="diagnostik" class="px-4 py-1 rounded-full bg-mint text-mint-teks text-xs tracking-[0.2px] font-medium transition-colors duration-150 not-[.aktif]:hover:bg-mint-hover [&.aktif]:bg-hijau [&.aktif]:text-white">Lab &amp; Rawat Inap</button>
+                    </div>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] justify-between gap-6 p-6" data-kategori="preventif">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">stethoscope</span>
+                                <h3 class="text-xl font-semibold">Konsultasi Dokter Felin</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Durasi 20–30 Menit</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Pemeriksaan fisik menyeluruh dari kepala hingga ekor, evaluasi berat badan, telinga, dan konsultasi perilaku kucing.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Rp 165.000</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] [--jeda:100ms] justify-between gap-6 p-6" data-kategori="preventif">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">vaccines</span>
+                                <h3 class="text-xl font-semibold">Vaksinasi F3/F4 &amp; Rabies</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Termasuk Buku Vaksin</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Perlindungan dari panleukopenia, flu kucing, dan chlamydia disertai pemeriksaan suhu serta obat cacing pra-vaksin.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Mulai Rp 220.000</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] [--jeda:200ms] justify-between gap-6 p-6" data-kategori="bedah">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">medical_services</span>
+                                <h3 class="text-xl font-semibold">Sterilisasi Anestesi Gas</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Jantan &amp; Betina</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Operasi kebiri atau steril menggunakan anestesi gas isoflurane yang lebih aman untuk ginjal, lengkap dengan pemantau jantung.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Mulai Rp 650.000</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] justify-between gap-6 p-6" data-kategori="bedah">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">dentistry</span>
+                                <h3 class="text-xl font-semibold">Scaling &amp; Bedah Gigi</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Ultrasonik &amp; Stomatitis</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Pembersihan plak dan karang gigi, pencabutan gigi goyang atau patah, serta terapi radang gusi kronis pada kucing.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Mulai Rp 480.000</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] [--jeda:100ms] justify-between gap-6 p-6" data-kategori="diagnostik">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">biotech</span>
+                                <h3 class="text-xl font-semibold">Lab Darah &amp; USG Felin</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Hasil di Hari yang Sama</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Cek hematologi, fungsi ginjal dan hati, tes cepat FIV/FeLV/FIP, urinalisis, serta USG kehamilan maupun organ dalam.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Mulai Rp 180.000</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:membesar] [--jeda:200ms] justify-between gap-6 p-6" data-kategori="diagnostik">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex flex-col gap-1">
+                                <span class="ikon text-[28px] text-hijau">nights_stay</span>
+                                <h3 class="text-xl font-semibold">Rawat Inap &amp; IGD 24 Jam</h3>
+                                <p class="text-xs tracking-[0.2px] font-medium text-teks-redup">Pemantauan Perawat</p>
+                            </div>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Kamar rawat inap kedap suara dengan ruang isolasi terpisah, terapi cairan infus, serta pembaruan kondisi dua kali sehari.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-4 border-t border-garis">
+                            <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">Rp 250.000 / malam</span>
+                            <a href="jadwal.html#form-janji" class="text-sm font-semibold tracking-[0.1px] text-hijau hover:underline">Jadwalkan</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fasilitas klinik -->
+        <section id="fasilitas-klinik" class="max-w-7xl mx-auto px-6 py-16">
+            <div class="flex flex-col gap-2 max-w-2xl mb-8 animasi-scroll [--gerak:geser-kiri]">
+                <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">STANDAR CAT FRIENDLY</span>
+                <h2 class="font-judul text-[28px] leading-[34px] tracking-[-0.15px] font-semibold text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.25px]">Tiga Zona Klinik yang Menjaga Ketenangan Kucing</h2>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-3">
+                <article class="group flex flex-col bg-white border border-garis rounded-xl overflow-hidden transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:balik]">
+                    <div class="overflow-hidden">
+                        <img src="images/ruang-periksa.jpg" alt="Ruang periksa khusus kucing dengan meja kayu hangat dan pencahayaan alami" class="w-full aspect-video object-cover bg-abu-muda transition-transform duration-500 ease-out group-hover:scale-105">
+                    </div>
+                    <div class="flex flex-col gap-2 flex-1 p-6">
+                        <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">ZONA 01 • POLIKLINIK</span>
+                        <h3 class="text-xl font-semibold">Ruang Periksa Bebas Stres</h3>
+                        <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Dilengkapi meja periksa berlapis matras hangat, difuser feromon penenang, dan rak tinggi tempat kucing bertengger aman.</p>
+                    </div>
+                </article>
+                <article class="group flex flex-col bg-white border border-garis rounded-xl overflow-hidden transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:balik] [--jeda:100ms]">
+                    <div class="overflow-hidden">
+                        <img src="images/lab-usg.jpg" alt="Ruang diagnostik USG dan laboratorium klinik khusus kucing" class="w-full aspect-video object-cover bg-abu-muda transition-transform duration-500 ease-out group-hover:scale-105">
+                    </div>
+                    <div class="flex flex-col gap-2 flex-1 p-6">
+                        <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">ZONA 02 • DIAGNOSTIK</span>
+                        <h3 class="text-xl font-semibold">Lab Mandiri &amp; USG Digital</h3>
+                        <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Pemeriksaan darah mikro-sampel yang hanya butuh sedikit darah sehingga kucing tidak kesakitan dan hasil keluar dalam 30 menit.</p>
+                    </div>
+                </article>
+                <article class="group flex flex-col bg-white border border-garis rounded-xl overflow-hidden transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:balik] [--jeda:200ms]">
+                    <div class="overflow-hidden">
+                        <img src="images/kamar-rawat-inap.jpg" alt="Kamar rawat inap kucing dengan rak kayu bertingkat dan bantal bersih" class="w-full aspect-video object-cover bg-abu-muda transition-transform duration-500 ease-out group-hover:scale-105">
+                    </div>
+                    <div class="flex flex-col gap-2 flex-1 p-6">
+                        <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">ZONA 03 • RAWAT INAP</span>
+                        <h3 class="text-xl font-semibold">Bangsal Pemulihan Terpisah</h3>
+                        <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-pretty">Kamar rawat non-infeksius dan ruang isolasi memiliki sirkulasi udara terpisah serta kontrol suhu khusus pasca-operasi.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Persiapan sebelum berkunjung -->
+        <section class="bg-krem-tua border-y border-garis">
+            <div class="max-w-7xl mx-auto px-6 py-16">
+                <div class="grid gap-8 lg:grid-cols-12 items-start">
+                    <div class="flex flex-col gap-2 lg:col-span-4 animasi-scroll [--gerak:geser-kiri]">
+                        <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-oranye">PANDUAN KUNJUNGAN</span>
+                        <h2 class="font-judul text-[28px] leading-[34px] tracking-[-0.15px] font-semibold text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.25px]">Persiapan Sebelum ke Klinik</h2>
+                    </div>
+                    <div class="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+                        <div class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:meletup] p-6 gap-1">
+                            <span class="ikon text-[28px] text-hijau">luggage</span>
+                            <h3 class="text-base font-semibold">Gunakan Pet Carrier</h3>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup">Bawa kucing di dalam carrier tertutup dengan selimut beraroma rumah.</p>
+                        </div>
+                        <div class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:meletup] [--jeda:100ms] p-6 gap-1">
+                            <span class="ikon text-[28px] text-hijau">no_meals</span>
+                            <h3 class="text-base font-semibold">Puasa Pra-Tindakan</h3>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup">Puasakan makan 6–8 jam khusus untuk jadwal sterilisasi atau cek darah.</p>
+                        </div>
+                        <div class="flex flex-col bg-white border border-garis rounded-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-hijau/10 animasi-scroll [--gerak:meletup] [--jeda:200ms] p-6 gap-1">
+                            <span class="ikon text-[28px] text-hijau">menu_book</span>
+                            <h3 class="text-base font-semibold">Bawa Buku Vaksin</h3>
+                            <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup">Sertakan catatan vaksinasi atau foto obat yang terakhir dikonsumsi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ajakan buat janji -->
+        <section class="max-w-7xl mx-auto px-6 py-16">
+            <div class="animasi-scroll [--gerak:terbuka] flex flex-col gap-8 p-8 md:p-16 rounded-2xl bg-hijau text-white lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex flex-col gap-2 max-w-2xl">
+                    <h2 class="font-judul text-[28px] leading-[34px] tracking-[-0.15px] font-semibold text-balance md:text-[36px] md:leading-[44px] md:tracking-[-0.25px]">Siap Membawa Anabul Anda Periksa Tanpa Antre?</h2>
+                    <p class="text-base leading-[26px] text-hijau-muda text-pretty">Pesan jadwal kunjungan sekarang agar kucing kesayangan Anda dapat langsung masuk ruang konsultasi yang tenang saat tiba.</p>
+                </div>
+                <a href="jadwal.html#form-janji" class="inline-flex px-6 py-3 group items-center justify-center gap-2 rounded-xl text-sm font-semibold tracking-[0.1px] transition duration-150 ease-out active:scale-95 bg-white text-teks hover:bg-abu-muda self-start shrink-0 lg:self-center">
+                    Buat Janji Kunjungan <span class="ikon text-[16px] -ml-1 translate-y-px transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-krem-tua border-t border-garis">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid gap-8 md:grid-cols-12">
+                <div class="flex flex-col gap-4 md:col-span-4">
+                    <div class="flex items-center gap-2 shrink-0 font-judul text-xl font-semibold">
+                        <img src="images/logo.svg" alt="" class="size-8">
+                        Klinik Kucing Nirmala
+                    </div>
+                    <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup max-w-[320px]">PT Nirmala Satwa Sehat. Klinik kesehatan khusus kucing dan pusat diagnostik felin bebas stres di Jakarta Selatan.</p>
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <h3 class="text-sm font-semibold tracking-[0.1px]">Layanan</h3>
+                    <a href="layanan.html#daftar-layanan" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Vaksinasi Kucing</a>
+                    <a href="layanan.html#daftar-layanan" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Sterilisasi</a>
+                    <a href="layanan.html#daftar-layanan" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Perawatan Gigi</a>
+                    <a href="layanan.html#daftar-layanan" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Lab &amp; Rawat Inap</a>
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <h3 class="text-sm font-semibold tracking-[0.1px]">Klinik</h3>
+                    <a href="layanan.html#fasilitas-klinik" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Fasilitas Kucing</a>
+                    <a href="tim-dokter.html" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Tim Dokter</a>
+                    <a href="lokasi.html#panduan-igd" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">IGD 24 Jam</a>
+                    <a href="jadwal.html#form-janji" class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup transition-colors hover:text-teks">Buat Janji</a>
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-4">
+                    <h3 class="text-sm font-semibold tracking-[0.1px]">Lokasi Kemang</h3>
+                    <p class="text-[14px] leading-[22px] tracking-[0.1px] text-teks-redup text-balance">Jl. Kemang Raya No. 48, Bangka, Mampang Prapatan, Jakarta Selatan 12730</p>
+                    <a href="mailto:halo@kliniknirmala.id" class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-hijau hover:underline">halo@kliniknirmala.id</a>
+                    <span class="font-mono text-[13px] leading-[18px] tracking-[0.25px] text-teks-redup">+62 21 7180 3340 (IGD 24 Jam)</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-garis text-xs tracking-[0.2px] font-medium text-teks-redup">
+                <span>© 2026 PT Nirmala Satwa Sehat. Seluruh hak cipta dilindungi.</span>
+                <div class="flex gap-6">
+                    <a href="#" class="transition-colors hover:text-teks">Kebijakan Privasi</a>
+                    <a href="#" class="transition-colors hover:text-teks">Syarat Layanan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
