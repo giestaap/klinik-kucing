@@ -103,13 +103,12 @@ Animasi otomatis dimatikan bila pengguna memilih **"kurangi gerakan"** di pengat
 
 ## 🚀 Cara Menjalankan
 
-Tidak perlu instalasi apa pun. Pilih salah satu cara:
+Website ini murni HTML, CSS, dan JavaScript, jadi **tidak perlu server** seperti Apache/XAMPP (server baru dibutuhkan kalau ada PHP). Pilih salah satu cara:
 
 | Cara | Langkah |
 |---|---|
 | **Online** | Buka **https://giestaap.github.io/klinik-kucing/** |
-| **Langsung** | Download/clone repository ini, lalu buka `index.html` di browser |
-| **XAMPP** | Taruh folder di `C:\xampp\htdocs\`, nyalakan Apache, buka `http://localhost/klinik-kucing-nirmala/` |
+| **Di komputer** | Download/clone repository ini, lalu klik dua kali `index.html` |
 
 ```bash
 git clone https://github.com/giestaap/klinik-kucing.git
@@ -131,7 +130,7 @@ klinik-kucing/
 ├── lokasi.html         Lokasi & IGD
 ├── js/
 │   └── script.js       Menu HP, filter, form buat janji, animasi scroll
-├── images/             Foto, logo, dan ikon panah dropdown
+├── images/             Foto, logo, ikon dropdown, dan gambar pratinjau link
 ├── screenshots/        Gambar untuk README ini
 └── design-system.md    Panduan desain: warna, huruf, jarak, bentuk, animasi
 ```
