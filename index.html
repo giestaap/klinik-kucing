@@ -22,13 +22,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
 
-    <!-- Tailwind CSS versi browser (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Pengaturan Tailwind: warna, font, dan animasi milik Klinik Kucing Nirmala -->
     <style type="text/tailwindcss">
         @theme {
-            /* warna */
             --color-hijau      : #1B5E4F;  /* warna utama */
             --color-hijau-tua  : #14493D;  /* hover tombol */
             --color-hijau-muda : #C7E6DC;  /* teks di atas latar hijau */
@@ -44,12 +41,10 @@
             --color-garis      : #C2CCC7;  /* warna border */
             --color-merah      : #BA1A1A;  /* pesan error */
 
-            /* font */
             --font-judul : 'Playfair Display', Georgia, serif;
             --font-teks  : 'Montserrat', Arial, sans-serif;
             --font-mono  : 'Space Mono', monospace;
 
-            /* animasi saat halaman dibuka, contoh class: animate-geser-kiri */
             --animate-muncul      : muncul 0.6s ease-out both;
             --animate-dari-atas   : turun 0.6s ease-out both;
             --animate-geser-kiri  : geser-kiri 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
@@ -59,8 +54,6 @@
             --animate-turun       : turun 0.25s ease-out;            /* menu HP */
             --animate-goyang      : goyang 3s ease-in-out infinite;  /* ikon lencana */
         }
-
-        /* ---------- daftar gerakan animasi (@keyframes) ---------- */
 
         /* dari bawah ke atas */
         @keyframes muncul {
@@ -149,9 +142,6 @@
             font-feature-settings : 'liga';
         }
 
-        /* elemen yang muncul saat di-scroll (class "tampil" ditambahkan oleh js/script.js)
-           jenis gerakan dipilih lewat --gerak, contoh: class="animasi-scroll [--gerak:geser-kiri]"
-           jeda (delay) dipilih lewat --jeda, contoh: class="animasi-scroll [--jeda:200ms]" */
         @utility animasi-scroll {
             opacity : 0;
             &.tampil {
@@ -169,7 +159,6 @@
 </head>
 <body class="overflow-x-clip flex flex-col min-h-screen bg-krem text-teks font-teks leading-normal antialiased">
 
-    <!-- ===== NAVBAR ===== -->
     <header class="sticky top-0 z-30 bg-krem border-b border-garis">
         <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4 h-20">
             <a href="index.html" class="flex items-center gap-2 shrink-0 font-judul text-xl font-semibold">
@@ -193,7 +182,6 @@
             </div>
         </div>
 
-        <!-- menu yang muncul di HP saat tombol garis tiga diklik -->
         <div id="menu-hp" class="border-t border-garis bg-krem lg:hidden motion-safe:animate-turun" hidden>
             <nav class="max-w-7xl mx-auto px-6 flex flex-col py-2 divide-y divide-garis">
                 <a href="index.html" class="py-3 text-sm font-semibold tracking-[0.1px] transition-colors duration-150 text-hijau">Beranda</a>
@@ -417,7 +405,6 @@
 
     </main>
 
-    <!-- ===== FOOTER ===== -->
     <footer class="bg-krem-tua border-t border-garis">
         <div class="max-w-7xl mx-auto px-6 py-16">
             <div class="grid gap-8 md:grid-cols-12">

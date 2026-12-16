@@ -7,7 +7,6 @@
     <meta name="description" content="Lokasi Klinik Kucing Nirmala di Jl. Kemang Raya No. 48, Jakarta Selatan. Hotline IGD kucing 24 jam: +62 21 7180 3340, plus panduan kondisi darurat kucing.">
     <link rel="icon" href="images/logo.svg">
 
-    <!-- Pratinjau link saat dibagikan (WhatsApp, Instagram, Facebook, X, dll.) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Klinik Kucing Nirmala">
     <meta property="og:locale" content="id_ID">
@@ -22,10 +21,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
 
-    <!-- Tailwind CSS versi browser (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Pengaturan Tailwind: warna, font, dan animasi milik Klinik Kucing Nirmala -->
     <style type="text/tailwindcss">
         @theme {
             /* warna */
@@ -59,8 +56,6 @@
             --animate-turun       : turun 0.25s ease-out;            /* menu HP */
             --animate-goyang      : goyang 3s ease-in-out infinite;  /* ikon lencana */
         }
-
-        /* ---------- daftar gerakan animasi (@keyframes) ---------- */
 
         /* dari bawah ke atas */
         @keyframes muncul {
@@ -149,9 +144,6 @@
             font-feature-settings : 'liga';
         }
 
-        /* elemen yang muncul saat di-scroll (class "tampil" ditambahkan oleh js/script.js)
-           jenis gerakan dipilih lewat --gerak, contoh: class="animasi-scroll [--gerak:geser-kiri]"
-           jeda (delay) dipilih lewat --jeda, contoh: class="animasi-scroll [--jeda:200ms]" */
         @utility animasi-scroll {
             opacity : 0;
             &.tampil {
@@ -169,7 +161,6 @@
 </head>
 <body class="overflow-x-clip flex flex-col min-h-screen bg-krem text-teks font-teks leading-normal antialiased">
 
-    <!-- ===== NAVBAR ===== -->
     <header class="sticky top-0 z-30 bg-krem border-b border-garis">
         <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4 h-20">
             <a href="index.html" class="flex items-center gap-2 shrink-0 font-judul text-xl font-semibold">
@@ -349,7 +340,6 @@
 
     </main>
 
-    <!-- ===== FOOTER ===== -->
     <footer class="bg-krem-tua border-t border-garis">
         <div class="max-w-7xl mx-auto px-6 py-16">
             <div class="grid gap-8 md:grid-cols-12">
